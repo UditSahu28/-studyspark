@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10152b">
+<title>StudySpark AI — Your Study Workspace</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a30;--panel2:#18233e;--text:#f3f5ff;--muted:#a4aec8;--line:#293653;--a:#8b5cf6;--b:#22d3ee;--good:#34d399;--bad:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#30215d 0,transparent 32%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif}
+header{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1160px)/2));border-bottom:1px solid var(--line);background:#0b1020eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{font-size:21px;font-weight:850;letter-spacing:-.7px}.brand span{color:#a78bfa}.user{font-size:12px;color:#d7ccff;background:#211b3d;border:1px solid #51427c;border-radius:99px;padding:8px 12px}
+.shell{max-width:1160px;margin:30px auto;padding:0 18px;display:grid;grid-template-columns:220px 1fr;gap:22px}
+aside{background:#10182b;border:1px solid var(--line);border-radius:18px;padding:14px;height:max-content;position:sticky;top:88px}
+.nav{display:flex;flex-direction:column;gap:6px}.nav button{background:transparent;color:#aeb9d4;text-align:left;font-weight:650;padding:12px;border-radius:10px}.nav button.active,.nav button:hover{background:#272044;color:#fff}
+button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:750;cursor:pointer;color:white;background:linear-gradient(100deg,var(--a),#6366f1)}button:hover{filter:brightness(1.1)}button.ghost{background:#25314d;border:1px solid #3a4969}button.danger{background:#522b40}button:disabled{opacity:.45;cursor:not-allowed}
+main{min-width:0}.page{display:none}.page.active{display:block}.welcome{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:4px 0 22px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#b5a1ff;font-weight:800}.welcome h1{font-size:clamp(27px,4vw,38px);margin:8px 0}.muted{color:var(--muted);line-height:1.6}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0}.stat,.card{background:linear-gradient(145deg,var(--panel),#10182b);border:1px solid var(--line);border-radius:16px;padding:18px}.stat strong{font-size:27px;display:block}.stat span{font-size:12px;color:var(--muted)}.card h2{font-size:17px;margin:0 0 14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{margin:13px 0}.field label{display:block;color:#c7d2fe;font-size:13px;margin-bottom:7px}input,select,textarea{width:100%;background:#0b1326;border:1px solid #344361;color:var(--text);border-radius:10px;padding:12px;font:inherit;outline:none}textarea{min-height:150px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--a)}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.output{white-space:pre-wrap;line-height:1.65;color:#e6eaff;background:#0b1326;border:1px dashed #3a4969;border-radius:12px;padding:15px;min-height:100px}.small{font-size:12px;color:var(--muted);line-height:1.55}.task{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.task input{width:auto}.task.done span{text-decoration:line-through;color:#7f8ba7}.flash{background:linear-gradient(145deg,#29204e,#172b48);border:1px solid #51427c;border-radius:15px;padding:26px;text-align:center;min-height:155px;display:grid;place-items:center;font-size:19px;line-height:1.5}.flash small{display:block;color:#b8a8ee;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:9px}.q{padding:14px 0;border-bottom:1px solid var(--line)}.option{display:block;margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:9px;cursor:pointer}.option:hover{border-color:#8b5cf6}.notice{background:#192844;border:1px solid #315274;color:#cce7ff;border-radius:12px;padding:12px;font-size:12px;line-height:1.5}.bar{height:9px;background:#26324d;border-radius:99px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));width:0}.hide{display:none!important}.footer{text-align:center;color:#7583a4;font-size:11px;padding:28px 5px}
+@media(max-width:760px){.shell{display:block;margin:18px auto}.shell aside{position:static;margin-bottom:17px;padding:8px}.nav{flex-direction:row;overflow:auto}.nav button{white-space:nowrap;padding:10px;font-size:12px}.grid{grid-template-columns:repeat(3,1fr);gap:7px}.stat,.card{padding:13px}.stat strong{font-size:21px}.two{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}header{padding:0 17px}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ Study<span>Spark</span> AI</div><div class="user">STUDENT WORKSPACE · FREE</div></header>
+<div class="shell">
+<aside><nav class="nav">
+<button class="active" data-page="home">⌂ &nbsp; Dashboard</button>
+<button data-page="notes">▤ &nbsp; Notes Studio</button>
+<button data-page="quiz">✓ &nbsp; MCQ Generator</button>
+<button data-page="cards">▣ &nbsp; Flashcards</button>
+<button data-page="planner">◷ &nbsp; Study Planner</button>
+</nav><div style="margin-top:18px" class="notice">Your work is saved in this browser on this device. Cloud sync and accounts can be added later.</div></aside>
+<main>
+<section id="home" class="page active">
+<div class="welcome"><div><div class="eyebrow">YOUR PERSONAL STUDY SPACE</div><h1>Make today count. ✨</h1><div class="muted">Small, focused sessions add up. Pick a tool and get started.</div></div><button onclick="go('notes')">Create study notes +</button></div>
+<div class="grid"><div class="stat"><strong id="statNotes">0</strong><span>Saved note sets</span></div><div class="stat"><strong id="statCards">0</strong><span>Flashcards created</span></div><div class="stat"><strong id="statTasks">0</strong><span>Tasks completed</span></div></div>
+<div class="two"><div class="card"><h2>🚀 Quick start</h2><p class="muted">Paste your class notes, create a concise revision summary, then turn key terms into flashcards or a practice quiz.</p><div class="row"><button onclick="go('notes')">Open Notes Studio</button><button class="ghost" onclick="go('quiz')">Practice quiz</button></div></div><div class="card"><h2>📈 Your weekly progress</h2><div class="muted"><span id="progressText">0 of 0 tasks completed</span></div><div class="bar"><i id="progressBar"></i></div><p class="small">Add a few realistic tasks in your planner and tick them off as you finish.</p></div></div>
+
+<div class="card" style="margin-top:15px" id="dashboardMaterials">
+  <div class="welcome" style="margin:0 0 14px">
+    <div><div class="eyebrow">YOUR PERSONAL LIBRARY</div><h1 style="font-size:24px;margin:6px 0">My Study Materials 📚</h1><div class="muted">Upload PDFs and save useful study links right here on your dashboard.</div></div>
+  </div>
+  <div class="two">
+ <div class="card"><h2>📄 Add a PDF</h2><div class="field"><label>Choose a PDF file (max 15 MB)</label><input id="pdfFile" type="file" accept="application/pdf,.pdf"></div><div class="field"><label>Subject</label><select id="pdfSubject"><option>Biology</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>General</option></select></div><button onclick="addPDF()">Save PDF</button><p class="small">PDFs are saved in this browser on this device using local storage technology (IndexedDB). They are not uploaded to a cloud account and won't automatically appear on another device.</p></div>
+ <div class="card"><h2>🔗 Save a study link</h2><div class="field"><label>Link title</label><input id="linkTitle" placeholder="e.g. Human Physiology lecture"></div><div class="field"><label>Website or YouTube URL</label><input id="linkURL" type="url" placeholder="https://..."></div><div class="field"><label>Subject</label><select id="linkSubject"><option>Biology</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>General</option></select></div><button onclick="addStudyLink()">Save link</button></div>
+</div>
+<div class="card" style="margin-top:15px"><div class="row" style="justify-content:space-between"><h2>My library</h2><select id="resourceFilter" onchange="renderResources()" style="max-width:170px"><option value="All">All subjects</option><option>Biology</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>General</option></select></div><div id="resourceList" style="margin-top:12px"><p class="muted">Your saved PDFs and links will appear here.</p></div></div>
+</div>
+<div class="card" style="margin-top:15px"><h2>💡 Study tip</h2><div class="muted">Use active recall: close your notes, try to explain a concept from memory, and check what you missed. Short retrieval sessions can be more useful than repeatedly rereading.</div></div>
+</section>
+
+<section id="notes" class="page">
+<div class="welcome"><div><div class="eyebrow">LEARN & ORGANIZE</div><h1>Notes Studio</h1><div class="muted">Turn your notes into a quick revision sheet.</div></div></div>
+<div class="card"><div class="two"><div class="field"><label>Subject</label><input id="subject" placeholder="e.g. Biology — Cell"></div><div class="field"><label>Study topic</label><input id="topic" placeholder="e.g. Cell organelles"></div></div>
+<div class="field"><label>Paste your notes</label><textarea id="notesInput" placeholder="Paste your own class notes here. For best results, use clear sentences or bullet points."></textarea></div>
+<div class="row"><button onclick="summarize()">Make revision summary</button><button class="ghost" onclick="makeCards()">Create flashcards from notes</button><button class="ghost" onclick="saveNotes()">Save notes</button></div>
+<div style="margin-top:15px"><h2>Revision summary</h2><div id="summary" class="output">Your summary will appear here.</div></div>
+<p class="small">Prototype mode: summary is created with simple text extraction in your browser. It is not a real AI-generated or fact-checked explanation.</p></div>
+</section>
+
+<section id="quiz" class="page">
+<div class="welcome"><div><div class="eyebrow">PRACTICE & IMPROVE</div><h1>MCQ Generator</h1><div class="muted">Create multiple-choice practice questions from your own study facts.</div></div></div>
+<div class="card">
+<div class="two"><div class="field"><label>Subject / chapter</label><input id="mcqTopic" placeholder="e.g. Biology — Cell: The Unit of Life"></div><div class="field"><label>Number of questions</label><select id="mcqCount"><option value="5">5 questions</option><option value="10" selected>10 questions</option><option value="15">15 questions</option><option value="20">20 questions</option></select></div></div>
+<div class="field"><label>Paste your notes as one fact per line (Term: definition)</label><textarea id="quizSource" placeholder="Mitochondria: organelle that produces most cellular ATP
+Ribosome: site of protein synthesis
+Nucleus: contains most of the cell's genetic material
+Osmosis: movement of water across a selectively permeable membrane"></textarea></div>
+<div class="notice">For this no-API MVP, questions are generated from Term: definition pairs. Add at least 4 facts for four-option MCQs. A real AI question generator can be connected in the next version.</div>
+<div class="row" style="margin-top:14px"><button onclick="buildQuiz()">Generate MCQs ✨</button><button class="ghost" onclick="loadMCQExample()">Load sample</button></div>
+<div id="quizArea" style="margin-top:18px"></div>
+</div>
+</section>
+<section id="cards" class="page">
+<div class="welcome"><div><div class="eyebrow">ACTIVE RECALL</div><h1>Flashcards</h1><div class="muted">Practice remembering before revealing the answer.</div></div></div>
+<div class="card"><div class="row"><div class="field"><label>Term</label><input id="term" placeholder="e.g. Osmosis"></div><div class="field"><label>Definition</label><input id="definition" placeholder="e.g. Movement of water..."></div></div><button onclick="addCard()">Add flashcard</button><button class="ghost" onclick="loadSampleCards()">Load sample cards</button>
+<div style="margin-top:18px" id="cardCount" class="small">0 cards</div><div id="flashcard" class="flash" style="margin-top:10px"><div><small>YOUR FLASHCARD</small>No cards yet — add one above.</div></div>
+<div class="row" style="margin-top:12px"><button class="ghost" onclick="prevCard()">← Previous</button><button onclick="flipCard()">Reveal / Hide</button><button class="ghost" onclick="nextCard()">Next →</button></div></div>
+</section>
+
+<section id="planner" class="page">
+<div class="welcome"><div><div class="eyebrow">STAY CONSISTENT</div><h1>Study Planner</h1><div class="muted">Create small tasks and track what you complete.</div></div></div>
+<div class="card"><div class="row"><div class="field"><label>Study task</label><input id="taskInput" placeholder="e.g. Revise photosynthesis"></div><div class="field"><label>Subject</label><input id="taskSubject" placeholder="e.g. Biology"></div></div><button onclick="addTask()">Add task</button><div id="taskList" style="margin-top:15px"></div></div>
+</section>
+
+
+<div class="footer">StudySpark AI · MVP prototype · Keep backups of important study material.</div>
+</main></div>
+<script>
+const KEY='studyspark_v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"notes":[],"cards":[],"tasks":[],"resources":[]}'), cardIndex=0, showingAnswer=false, quizItems=[];
+data.resources=data.resources||[];
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));updateStats();renderCards();renderTasks();if(document.getElementById('resourceList'))renderResources()}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function updateStats(){document.getElementById('statNotes').textContent=data.notes.length;document.getElementById('statCards').textContent=data.cards.length;let done=data.tasks.filter(t=>t.done).length;document.getElementById('statTasks').textContent=done;document.getElementById('progressText').textContent=`${done} of ${data.tasks.length} tasks completed`;document.getElementById('progressBar').style.width=(data.tasks.length?done/data.tasks.length*100:0)+'%';}
+function getLines(){return document.getElementById('notesInput').value.split(/\n/).map(x=>x.trim()).filter(Boolean)}
+function summarize(){let lines=getLines();if(!lines.length){alert('Paste some notes first.');return;}let sentences=lines.join(' ').split(/(?<=[.!?])\s+/).filter(Boolean);let summary=sentences.slice(0,Math.max(3,Math.ceil(sentences.length*.45))).join(' ');if(summary.length>1000)summary=summary.slice(0,1000)+'…';document.getElementById('summary').textContent='REVISION POINTS\n\n'+lines.slice(0,8).map(x=>'• '+x).join('\n')+'\n\nQUICK SUMMARY\n'+summary;}
+function saveNotes(){let body=document.getElementById('notesInput').value.trim();if(!body){alert('Paste notes first.');return;}data.notes.unshift({subject:document.getElementById('subject').value||'General',topic:document.getElementById('topic').value||'Untitled',body,date:new Date().toLocaleDateString()});persist();alert('Notes saved on this device.');}
+function parsePairs(text){return text.split(/\n/).map(line=>{let i=line.indexOf(':');return i>0?{q:line.slice(0,i).trim(),a:line.slice(i+1).trim()}:null}).filter(x=>x&&x.q&&x.a)}
+function makeCards(){let pairs=parsePairs(document.getElementById('notesInput').value);if(!pairs.length){alert('Use one line per fact in Term: definition format to create flashcards.');return;}data.cards.push(...pairs);persist();go('cards');}
+function addCard(){let q=document.getElementById('term').value.trim(),a=document.getElementById('definition').value.trim();if(!q||!a){alert('Enter both a term and definition.');return;}data.cards.push({q,a});document.getElementById('term').value='';document.getElementById('definition').value='';cardIndex=data.cards.length-1;persist();}
+function loadSampleCards(){data.cards.push({q:'Mitochondria',a:'Organelle that produces most of the cell’s ATP through cellular respiration.'},{q:'Ribosome',a:'Cell structure where proteins are synthesized.'},{q:'Osmosis',a:'Net movement of water across a selectively permeable membrane.'});persist();}
+function renderCards(){let n=data.cards.length;document.getElementById('cardCount').textContent=n+' flashcards';let el=document.getElementById('flashcard');if(!n){el.innerHTML='<div><small>YOUR FLASHCARD</small>No cards yet — add one above.</div>';return;}cardIndex=(cardIndex+n)%n;let c=data.cards[cardIndex];el.innerHTML=`<div><small>${showingAnswer?'ANSWER':'QUESTION'} · ${cardIndex+1}/${n}</small>${escapeHTML(showingAnswer?c.a:c.q)}</div>`;}
+function flipCard(){if(!data.cards.length)return;showingAnswer=!showingAnswer;renderCards()}function nextCard(){if(data.cards.length){cardIndex=(cardIndex+1)%data.cards.length;showingAnswer=false;renderCards()}}function prevCard(){if(data.cards.length){cardIndex=(cardIndex-1+data.cards.length)%data.cards.length;showingAnswer=false;renderCards()}}
+function loadMCQExample(){document.getElementById('mcqTopic').value='Biology — Cell Biology';document.getElementById('quizSource').value="Mitochondria: organelle that produces most of the cell's ATP through cellular respiration\nRibosome: cell structure where proteins are synthesized\nNucleus: cell compartment that contains most of the genetic material\nOsmosis: net movement of water across a selectively permeable membrane\nChloroplast: organelle where photosynthesis takes place\nCell membrane: selectively permeable boundary that controls movement of substances";}
+function buildQuiz(){
+ let pairs=parsePairs(document.getElementById('quizSource').value);
+ if(pairs.length<4){alert('Please add at least 4 facts in Term: definition format so each MCQ can have four answer choices.');return;}
+ const count=Math.min(Number(document.getElementById('mcqCount').value)||10,pairs.length);
+ const shuffled=[...pairs].sort(()=>Math.random()-.5).slice(0,count);
+ quizItems=shuffled.map((p,i)=>{let wrong=pairs.filter(x=>x.q!==p.q).map(x=>x.a).sort(()=>Math.random()-.5).slice(0,3);let opts=[p.a,...wrong].sort(()=>Math.random()-.5);return {...p,opts}});
+ let area=document.getElementById('quizArea');
+ area.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>${escapeHTML(document.getElementById('mcqTopic').value||'Practice MCQ Set')}</h2><span class="small">${quizItems.length} questions</span></div>`+quizItems.map((q,i)=>`<div class="q"><b>Q${i+1}. Which option best describes <span style="color:#c4b5fd">${escapeHTML(q.q)}</span>?</b>${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${escapeAttr(o)}" style="width:auto;margin-right:8px"> <b>${String.fromCharCode(65+j)}.</b> ${escapeHTML(o)}</label>`).join('')}<div id="explain${i}" class="small" style="margin-top:7px"></div></div>`).join('')+`<div class="row" style="margin-top:15px"><button onclick="gradeQuiz()">Submit answers</button><button class="ghost" onclick="buildQuiz()">Generate another set</button></div><div id="quizResult" style="margin-top:12px"></div>`;
+}
+function gradeQuiz(){let score=0;quizItems.forEach((q,i)=>{let chosen=document.querySelector(`input[name="q${i}"]:checked`);let correct=!!chosen&&chosen.value===q.a;if(correct)score++;let explanation=document.getElementById(`explain${i}`);explanation.innerHTML=correct?'<span style="color:#34d399">Correct ✓</span>':`<span style="color:#fb7185">Correct answer: ${escapeHTML(q.a)}</span>`;});let pct=Math.round(score/quizItems.length*100);document.getElementById('quizResult').innerHTML=`<div class="notice"><b>Your score: ${score}/${quizItems.length} (${pct}%)</b><br>${pct>=80?'Excellent work! Keep revising.':pct>=50?'Good effort. Review the questions you missed.':'Keep practicing. Revisit your notes and try another set.'}</div>`;}
+
+
+// Study Materials: PDF file bytes are kept in IndexedDB on this device; link metadata is kept in localStorage.
+const DB_NAME='studyspark_materials_db', DB_STORE='pdfs';
+function openMaterialsDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(DB_STORE))req.result.createObjectStore(DB_STORE,{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function savePDFBlob(record){const db=await openMaterialsDB();return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(record);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)};});}
+async function getPDFBlob(id){const db=await openMaterialsDB();return new Promise((resolve,reject)=>{const req=db.transaction(DB_STORE,'readonly').objectStore(DB_STORE).get(id);req.onsuccess=()=>{db.close();resolve(req.result)};req.onerror=()=>{db.close();reject(req.error)};});}
+async function deletePDFBlob(id){const db=await openMaterialsDB();return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).delete(id);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)};});}
+async function addPDF(){const input=document.getElementById('pdfFile'),file=input.files[0];if(!file){alert('Choose a PDF first.');return;}if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){alert('Please choose a PDF file.');return;}if(file.size>15*1024*1024){alert('This MVP accepts PDFs up to 15 MB.');return;}const id='pdf_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);try{await savePDFBlob({id,name:file.name,size:file.size,type:'application/pdf',blob:file});data.resources.unshift({id,type:'pdf',title:file.name,subject:document.getElementById('pdfSubject').value,size:file.size,date:new Date().toLocaleDateString()});persist();input.value='';alert('PDF saved in this browser on this device.');}catch(e){console.error(e);alert('Could not save this PDF. Check available browser storage and try a smaller file.');}}
+function addStudyLink(){const title=document.getElementById('linkTitle').value.trim(),raw=document.getElementById('linkURL').value.trim();if(!raw){alert('Paste a website or YouTube link.');return;}let url;try{url=new URL(raw);}catch(e){alert('Enter a valid URL beginning with https://');return;}if(!['https:','http:'].includes(url.protocol)){alert('Only http and https links are supported.');return;}data.resources.unshift({id:'link_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),type:'link',title:title||url.hostname,url:url.href,subject:document.getElementById('linkSubject').value,date:new Date().toLocaleDateString()});persist();document.getElementById('linkTitle').value='';document.getElementById('linkURL').value='';alert('Study link saved.');}
+function openStudyLink(id){const item=data.resources.find(x=>x.id===id&&x.type==='link');if(item)window.open(item.url,'_blank','noopener,noreferrer');}
+function formatBytes(bytes){if(bytes<1024*1024)return Math.max(1,Math.round(bytes/1024))+' KB';return (bytes/1024/1024).toFixed(1)+' MB';}
+async function openPDF(id){try{const record=await getPDFBlob(id);if(!record||!record.blob){alert('This PDF is not available in this browser. It may have been cleared.');return;}const url=URL.createObjectURL(record.blob),tab=window.open(url,'_blank');if(!tab)alert('Allow pop-ups to open the PDF.');setTimeout(()=>URL.revokeObjectURL(url),60000);}catch(e){alert('Could not open this PDF.');}}
+async function removeResource(id){const item=data.resources.find(x=>x.id===id);if(!item)return;if(!confirm('Remove this material from your library?'))return;try{if(item.type==='pdf')await deletePDFBlob(id);data.resources=data.resources.filter(x=>x.id!==id);persist();}catch(e){alert('Could not remove this item.');}}
+function renderResources(){const el=document.getElementById('resourceList');if(!el)return;const filter=document.getElementById('resourceFilter').value,items=data.resources.filter(x=>filter==='All'||x.subject===filter);if(!items.length){el.innerHTML='<p class="muted">No materials here yet. Add a PDF or save a study link above.</p>';return;}el.innerHTML=items.map(x=>`<div class="task"><span style="font-size:22px">${x.type==='pdf'?'📄':'🔗'}</span><span style="flex:1;min-width:0"><b>${escapeHTML(x.title)}</b><br><small style="color:#8795b2">${escapeHTML(x.subject||'General')} · ${x.type==='pdf'?'PDF · '+formatBytes(x.size):'Website link'} · ${escapeHTML(x.date||'')}</small></span>${x.type==='pdf'?`<button onclick="openPDF('${escapeAttr(x.id)}')">Open</button>`:`<button onclick="openStudyLink('${escapeAttr(x.id)}')">Visit</button>`}<button class="danger" style="padding:8px 10px" onclick="removeResource('${escapeAttr(x.id)}')">×</button></div>`).join('');}
+
+function addTask(){let title=document.getElementById('taskInput').value.trim();if(!title){alert('Enter a task.');return;}data.tasks.push({title,subject:document.getElementById('taskSubject').value||'General',done:false});document.getElementById('taskInput').value='';persist();}
+function toggleTask(i){data.tasks[i].done=!data.tasks[i].done;persist()}function deleteTask(i){data.tasks.splice(i,1);persist()}
+function renderTasks(){let el=document.getElementById('taskList');if(!data.tasks.length){el.innerHTML='<p class="muted">No tasks yet. Add your first study goal.</p>';return;}el.innerHTML=data.tasks.map((t,i)=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})"><span style="flex:1">${escapeHTML(t.title)} <small style="color:#8795b2">· ${escapeHTML(t.subject)}</small></span><button class="danger" style="padding:7px 9px" onclick="deleteTask(${i})">×</button></div>`).join('');}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function escapeAttr(s){return escapeHTML(s)}
+updateStats();renderCards();renderTasks();renderResources();
+</script></body></html>
